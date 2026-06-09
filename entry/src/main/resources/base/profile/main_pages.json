@@ -1,0 +1,12 @@
+{
+  "src": [
+    "view/pages/HomePage",
+    "view/pages/AddTransactionPage",
+    "view/pages/StatsPage",
+    "view/pages/CategoryManagePage",
+    "view/pages/LoginPage",
+    "view/pages/UserProfilePage",
+    "view/pages/BudgetPage",
+    "pages/Index"
+  ]
+}
