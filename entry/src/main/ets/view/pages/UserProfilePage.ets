@@ -182,11 +182,12 @@ struct UserProfilePage {
 
       if (uris && uris.length > 0) {
         const uri = uris[0];
-        const file = fileIo.openSync(uri, fileIo.OpenMode.WRITE_ONLY);
-        const textEncoder = new util.TextEncoder();
-        const buffer = textEncoder.encodeInto(jsonStr);
-        fileIo.writeSync(file.fd, buffer);
-        fileIo.closeSync(file);
+        const file: fileIo.File = await fileIo.open(uri, fileIo.OpenMode.WRITE_ONLY);
+        try {
+          await fileIo.write(file.fd, jsonStr);
+        } finally {
+          await fileIo.close(file);
+        }
 
         promptAction.showToast({
           message: `导出成功！共${transactions.length}条账单`,
